@@ -1,0 +1,161 @@
+{
+  "settings": {
+    "model": "gemma2:2b-instruct-q4_K_M",
+    "ollama_version": "0.40.24",
+    "num_ctx": 8192,
+    "temperature": 0,
+    "seed": 42,
+    "map_num_predict": 400,
+    "reduce_num_predict": 1000,
+    "final_words": 500,
+    "group_words": 250,
+    "time": "2026-12-20T23:24:46"
+  },
+  "removed_line": "chunks.append(\"\\n\\n\".join(current))  # A1-LINE: add the last chunk to the list.",
+  "part_tokens": 11000,
+  "chunk_tokens": 4000,
+  "runs": {
+    "with the line": {
+      "chunk_tokens": 4000,
+      "chunks": 3,
+      "chunk_token_counts": [
+        3953,
+        3807,
+        3232
+      ],
+      "map": [
+        {
+          "text": "This part of the report focuses on U.S. sanctions against Iran, beginning with the 1979 Iranian Revolution and continuing through the implementation of the Joint Comprehensive Plan of Action (JCPOA). The report details the history of sanctions, including the 1980s and 1990s sanctions for supporting terrorism and the 2010s sanctions related to the Iranian Central Bank. \n\nThe report highlights the use of Executive Order 13599 to block U.S.-based assets of entities deemed controlled by the Iranian government. It also explains the designation of Iran as a \"state sponsor of terrorism\" and the subsequent sanctions imposed, including restrictions on sales of dual-use items, direct financial assistance, and multilateral lending. The report also addresses the exceptions for humanitarian aid and the sanctions on countries not cooperating with U.S. anti-terrorism efforts.",
+          "prompt_tokens_ollama": 4053,
+          "output_tokens": 185,
+          "done_reason": "stop",
+          "seconds": 13.8,
+          "chunk_tokens": 3953
+        },
+        {
+          "text": "This part of the report focuses on U.S. sanctions against Iran, specifically the legal framework and implementation of these sanctions.  Executive Order 13224, issued in response to the September 11th attacks, targets entities supporting international terrorism.  The order has been used to sanction Iranian arms exports and the IRGC.  The Treasury Department designated the IRGC as a terrorism-supporting entity under this order.  \n\nThe report also details the application of CAATSA, which mandates sanctions on the IRGC.  The State Department has designated several Iranian entities as Foreign Terrorist Organizations, including the IRGC.  The report also discusses the use of Executive Order 13438 and 13572 to target individuals and entities involved in violence and human rights abuses in Iraq and Syria.  \n\nThe report further outlines the U.S. trade ban on Iran, which was initially imposed in 1995 and has been periodically relaxed and reimposed.  The ban was eased under the JCPOA, but was reversed in August 2018.  The report also details the specific restrictions on U.S. trade with Iran, including the sale of civilian aircraft, food and medical products, and information technology.  The report concludes by discussing the use of U.S. financial institutions to facilitate trade with Iran.",
+          "prompt_tokens_ollama": 3907,
+          "output_tokens": 281,
+          "done_reason": "stop",
+          "seconds": 27.7,
+          "chunk_tokens": 3807
+        },
+        {
+          "text": "This part of the report focuses on the application of U.S. sanctions against foreign subsidiaries of U.S. companies. The report explains that the Iran Threat Reduction and Syria Human Rights Act (ITRSHRA) defines \"controlled\" foreign subsidiaries as those that are more than 50% owned by a U.S. parent company, hold a majority on the Board of Directors, or direct the operations of the subsidiary. The report details the application of sanctions to these subsidiaries, including the licensing policy under the JCPOA and the reversal of sanctions in 2018. \n\nThe report also outlines the application of sanctions to specific sectors of the Iranian energy industry, including oil and gas production, gasoline sales, and uranium mining. It details the specific triggers for sanctions under the Iran Sanctions Act (ISA), including the purchase of oil, petrochemicals, and gasoline, as well as the provision of equipment or services for oil and gas production. The report also discusses the application of sanctions to the National Iranian Oil Company (NIOC) and the National Iranian Tanker Company (NITC), and the Executive Order 13622, which imposed sanctions on the purchase of Iranian crude oil and petrochemical products. The report concludes by discussing the mandate and time frame for investigating potential violations of the ISA.",
+          "prompt_tokens_ollama": 3332,
+          "output_tokens": 268,
+          "done_reason": "stop",
+          "seconds": 35.3,
+          "chunk_tokens": 3232
+        }
+      ],
+      "reduce_steps": [
+        {
+          "text": "The report \"Iran Sanctions\" examines the history and application of U.S. sanctions against Iran, tracing their evolution from the 1979 Iranian Revolution to the present day.  The report begins by outlining the history of sanctions, including the 1980s and 1990s sanctions for supporting terrorism and the 2010s sanctions related to the Iranian Central Bank.  The report highlights the use of Executive Order 13599 to block U.S.-based assets of entities deemed controlled by the Iranian government.  It also explains the designation of Iran as a \"state sponsor of terrorism\" and the subsequent sanctions imposed, including restrictions on sales of dual-use items, direct financial assistance, and multilateral lending.  The report also addresses exceptions for humanitarian aid and sanctions on countries not cooperating with U.S. anti-terrorism efforts.\n\nThe report then delves into the legal framework and implementation of these sanctions, focusing on Executive Order 13224, issued in response to the September 11th attacks.  This order has been used to sanction Iranian arms exports and the IRGC, while the Treasury Department designated the IRGC as a terrorism-supporting entity under this order.  The report also discusses the application of CAATSA, which mandates sanctions on the IRGC.  The State Department has designated several Iranian entities as Foreign Terrorist Organizations, including the IRGC.  The report further outlines the U.S. trade ban on Iran, initially imposed in 1995 and periodically relaxed and reimposed.  The ban was eased under the JCPOA, but was reversed in August 2018.  The report details the specific restrictions on U.S. trade with Iran, including the sale of civilian aircraft, food and medical products, and information technology.  The report concludes by discussing the use of U.S. financial institutions to facilitate trade with Iran.\n\nThe report then focuses on the application of U.S. sanctions against foreign subsidiaries of U.S. companies.  The report explains that the Iran Threat Reduction and Syria Human Rights Act (ITRSHRA) defines \"controlled\" foreign subsidiaries as those that are more than 50% owned by a U.S. parent company, hold a majority on the Board of Directors, or direct the operations of the subsidiary.  The report details the application of sanctions to these subsidiaries, including the licensing policy under the JCPOA and the reversal of sanctions in 2018.  The report also outlines the application of sanctions to specific sectors of the Iranian energy industry, including oil and gas production, gasoline sales, and uranium mining.  The report details the specific triggers for sanctions under the Iran Sanctions Act (ISA), including the purchase of oil, petrochemicals, and gasoline, as well as the provision of equipment or services for oil and gas production.  The report also discusses the application of sanctions to the National Iranian Oil Company (NIOC) and the National Iranian Tanker Company (NITC), and the Executive Order 13622, which imposed sanctions on the purchase of Iranian crude oil and petrochemical products.  The report concludes by discussing the mandate and time frame for investigating potential violations of the ISA.",
+          "prompt_tokens_ollama": 848,
+          "output_tokens": 669,
+          "done_reason": "stop",
+          "seconds": 53.2,
+          "level": 1,
+          "inputs": 3,
+          "input_tokens": 839
+        }
+      ],
+      "final_summary": "The report \"Iran Sanctions\" examines the history and application of U.S. sanctions against Iran, tracing their evolution from the 1979 Iranian Revolution to the present day.  The report begins by outlining the history of sanctions, including the 1980s and 1990s sanctions for supporting terrorism and the 2010s sanctions related to the Iranian Central Bank.  The report highlights the use of Executive Order 13599 to block U.S.-based assets of entities deemed controlled by the Iranian government.  It also explains the designation of Iran as a \"state sponsor of terrorism\" and the subsequent sanctions imposed, including restrictions on sales of dual-use items, direct financial assistance, and multilateral lending.  The report also addresses exceptions for humanitarian aid and sanctions on countries not cooperating with U.S. anti-terrorism efforts.\n\nThe report then delves into the legal framework and implementation of these sanctions, focusing on Executive Order 13224, issued in response to the September 11th attacks.  This order has been used to sanction Iranian arms exports and the IRGC, while the Treasury Department designated the IRGC as a terrorism-supporting entity under this order.  The report also discusses the application of CAATSA, which mandates sanctions on the IRGC.  The State Department has designated several Iranian entities as Foreign Terrorist Organizations, including the IRGC.  The report further outlines the U.S. trade ban on Iran, initially imposed in 1995 and periodically relaxed and reimposed.  The ban was eased under the JCPOA, but was reversed in August 2018.  The report details the specific restrictions on U.S. trade with Iran, including the sale of civilian aircraft, food and medical products, and information technology.  The report concludes by discussing the use of U.S. financial institutions to facilitate trade with Iran.\n\nThe report then focuses on the application of U.S. sanctions against foreign subsidiaries of U.S. companies.  The report explains that the Iran Threat Reduction and Syria Human Rights Act (ITRSHRA) defines \"controlled\" foreign subsidiaries as those that are more than 50% owned by a U.S. parent company, hold a majority on the Board of Directors, or direct the operations of the subsidiary.  The report details the application of sanctions to these subsidiaries, including the licensing policy under the JCPOA and the reversal of sanctions in 2018.  The report also outlines the application of sanctions to specific sectors of the Iranian energy industry, including oil and gas production, gasoline sales, and uranium mining.  The report details the specific triggers for sanctions under the Iran Sanctions Act (ISA), including the purchase of oil, petrochemicals, and gasoline, as well as the provision of equipment or services for oil and gas production.  The report also discusses the application of sanctions to the National Iranian Oil Company (NIOC) and the National Iranian Tanker Company (NITC), and the Executive Order 13622, which imposed sanctions on the purchase of Iranian crude oil and petrochemical products.  The report concludes by discussing the mandate and time frame for investigating potential violations of the ISA.",
+      "map_seconds": 76.7,
+      "total_seconds": 130.0,
+      "rouge": {
+        "rouge1": {
+          "precision": 0.4536,
+          "recall": 0.3472,
+          "f1": 0.3934
+        },
+        "rouge2": {
+          "precision": 0.099,
+          "recall": 0.0757,
+          "f1": 0.0858
+        },
+        "rougeL": {
+          "precision": 0.1976,
+          "recall": 0.1512,
+          "f1": 0.1713
+        }
+      },
+      "lost_terms_found": [
+        "13622",
+        "201",
+        "Board",
+        "Directors",
+        "Human",
+        "ITRSHR",
+        "NIOC",
+        "NITC",
+        "Reduction",
+        "Rights",
+        "Tanker",
+        "Threat"
+      ]
+    },
+    "without the line": {
+      "chunk_tokens": 4000,
+      "chunks": 2,
+      "chunk_token_counts": [
+        3953,
+        3807
+      ],
+      "map": [
+        {
+          "text": "This report, Part 1 of 2, analyzes U.S. and international sanctions against Iran.  The sanctions have been in place since the 1979 Iranian Revolution and have evolved over time to address various perceived threats from Iran.  \n\nThe report focuses on the following:\n\n* **Blocked Iranian Assets:**  U.S. sanctions have frozen assets belonging to the Iranian government and its entities. These include the Central Bank of Iran's assets, real estate holdings, and accounts. The report details the history of these sanctions, including the 1980s and 1990s when sanctions were imposed to counter Iran's support for terrorism and the 2010s when sanctions were implemented to address Iran's nuclear program.\n* **State Sponsor of Terrorism Designation:**  The U.S. designated Iran as a state sponsor of terrorism in 1984. This designation triggers a series of sanctions, including restrictions on U.S. sales of dual-use items, a ban on direct financial assistance and arms sales, and a requirement to oppose multilateral lending to Iran.\n* **Humanitarian Aid:** The report clarifies that humanitarian aid is exempt from these sanctions. The U.S. has provided aid to Iran following earthquakes and other disasters.\n* **Non-Cooperation with Terrorism Efforts:** The report discusses sanctions imposed on countries that are not cooperating with U.S. anti-terrorism efforts. \n\nThe report concludes by noting that the sanctions have been a complex and evolving part of U.S. policy towards Iran.",
+          "prompt_tokens_ollama": 4053,
+          "output_tokens": 325,
+          "done_reason": "stop",
+          "seconds": 23.8,
+          "chunk_tokens": 3953
+        },
+        {
+          "text": "This part of the report details the U.S. sanctions against Iran, focusing on the legal framework and specific actions taken.  Executive Order 13224, issued after the September 11 attacks, targets entities supporting terrorism, including the Islamic Revolutionary Guard Corps (IRGC).  The order has been used to sanction Iranian arms exports and individuals involved in supporting groups like the Taliban and Houthi rebels.  The Countering America's Adversaries Through Sanctions Act (CAATSA) designated the IRGC as a terrorism-supporting entity in 2017.  The State Department has designated several Iranian entities as Foreign Terrorist Organizations, including the IRGC.  The U.S. has imposed sanctions on Iran's destabilizing influence in Iraq and Syria, targeting individuals and entities involved in human rights abuses.  The U.S. trade ban on Iran, established in 1995, has been periodically relaxed and re-imposed, with the JCPOA easing restrictions on certain goods.  The U.S. has also imposed restrictions on shipping insurance, civilian airline sales, and the export of information technology.  The report concludes by outlining the U.S. regulations on payment methods, trade financing, and financing guarantees.",
+          "prompt_tokens_ollama": 3907,
+          "output_tokens": 259,
+          "done_reason": "stop",
+          "seconds": 32.7,
+          "chunk_tokens": 3807
+        }
+      ],
+      "reduce_steps": [
+        {
+          "text": "The \"Iran Sanctions\" report, a two-part analysis, examines the evolution of U.S. and international sanctions against Iran.  The report, Part 1, focuses on the history and scope of these sanctions, which have been in place since the 1979 Iranian Revolution.  The report details the freezing of Iranian assets, including the Central Bank of Iran's assets, real estate holdings, and accounts, as a response to perceived threats from Iran.  The report highlights the 1984 designation of Iran as a state sponsor of terrorism and the subsequent sanctions imposed, including restrictions on U.S. sales of dual-use items, a ban on direct financial assistance and arms sales, and a requirement to oppose multilateral lending to Iran.  The report also clarifies that humanitarian aid is exempt from these sanctions.  \n\nPart 2 of the report delves into the legal framework and specific actions taken by the U.S. in imposing sanctions.  Executive Order 13224, issued after the September 11 attacks, targets entities supporting terrorism, including the Islamic Revolutionary Guard Corps (IRGC).  The order has been used to sanction Iranian arms exports and individuals involved in supporting groups like the Taliban and Houthi rebels.  The Countering America's Adversaries Through Sanctions Act (CAATSA) designated the IRGC as a terrorism-supporting entity in 2017.  The U.S. has imposed sanctions on Iran's destabilizing influence in Iraq and Syria, targeting individuals and entities involved in human rights abuses.  The U.S. trade ban on Iran, established in 1995, has been periodically relaxed and re-imposed, with the Joint Comprehensive Plan of Action (JCPOA) easing restrictions on certain goods.  The report concludes by outlining the U.S. regulations on payment methods, trade financing, and financing guarantees. \n\n\nThe report concludes that the sanctions have been a complex and evolving part of U.S. policy towards Iran, with the goal of addressing perceived threats and promoting international cooperation.",
+          "prompt_tokens_ollama": 696,
+          "output_tokens": 429,
+          "done_reason": "stop",
+          "seconds": 20.5,
+          "level": 1,
+          "inputs": 2,
+          "input_tokens": 687
+        }
+      ],
+      "final_summary": "The \"Iran Sanctions\" report, a two-part analysis, examines the evolution of U.S. and international sanctions against Iran.  The report, Part 1, focuses on the history and scope of these sanctions, which have been in place since the 1979 Iranian Revolution.  The report details the freezing of Iranian assets, including the Central Bank of Iran's assets, real estate holdings, and accounts, as a response to perceived threats from Iran.  The report highlights the 1984 designation of Iran as a state sponsor of terrorism and the subsequent sanctions imposed, including restrictions on U.S. sales of dual-use items, a ban on direct financial assistance and arms sales, and a requirement to oppose multilateral lending to Iran.  The report also clarifies that humanitarian aid is exempt from these sanctions.  \n\nPart 2 of the report delves into the legal framework and specific actions taken by the U.S. in imposing sanctions.  Executive Order 13224, issued after the September 11 attacks, targets entities supporting terrorism, including the Islamic Revolutionary Guard Corps (IRGC).  The order has been used to sanction Iranian arms exports and individuals involved in supporting groups like the Taliban and Houthi rebels.  The Countering America's Adversaries Through Sanctions Act (CAATSA) designated the IRGC as a terrorism-supporting entity in 2017.  The U.S. has imposed sanctions on Iran's destabilizing influence in Iraq and Syria, targeting individuals and entities involved in human rights abuses.  The U.S. trade ban on Iran, established in 1995, has been periodically relaxed and re-imposed, with the Joint Comprehensive Plan of Action (JCPOA) easing restrictions on certain goods.  The report concludes by outlining the U.S. regulations on payment methods, trade financing, and financing guarantees. \n\n\nThe report concludes that the sanctions have been a complex and evolving part of U.S. policy towards Iran, with the goal of addressing perceived threats and promoting international cooperation.",
+      "map_seconds": 56.7,
+      "total_seconds": 77.3,
+      "rouge": {
+        "rouge1": {
+          "precision": 0.5719,
+          "recall": 0.2762,
+          "f1": 0.3725
+        },
+        "rouge2": {
+          "precision": 0.1538,
+          "recall": 0.0742,
+          "f1": 0.1001
+        },
+        "rougeL": {
+          "precision": 0.2492,
+          "recall": 0.1204,
+          "f1": 0.1623
+        }
+      },
+      "lost_terms_found": [
+        "201"
+      ]
+    }
+  }
+}

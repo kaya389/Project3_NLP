@@ -1,0 +1,10 @@
+{
+  "id": "RS20871",
+  "title": "Iran Sanctions",
+  "released_date": "2019-05-21",
+  "source": "GovReport (Huang et al., NAACL 2021), Hugging Face launch/gov_report, crs_test.jsonl",
+  "license": "CC BY 4.0 (dataset); CRS reports are U.S. government works",
+  "paragraphs": 441,
+  "document_words": 30707,
+  "summary_words": 614
+}

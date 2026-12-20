@@ -1,0 +1,432 @@
+model
+    qwen3.5-4B-GGUF:Q4_K_M
+        's max context (length it trained): 
+        262,144 token (256K)	
+        ollama show hf.co/unsloth/Qwen3.5-4B-GGUF:Q4_K_M → context length 262144
+    gemma2:2b-instruct-q4_K_M
+        max context length (length it trained): 8192
+        parameters 2.6B
+        no system prompt
+            gemma system prompt var mı yok mu?
+            {{- if or (eq .Role "user") (eq .Role "system") }}<start_of_turn>user
+            {{ .Content }}<end_of_turn>
+    for my machine
+        NVIDIA GeForce GTX 1650, total="4.1 GiB" → default_num_ctx=4096
+        ollama: if vram < 23 gib then deafult context length is 4096
+        GPU: GTX 1650, 4 GB
+    Ollama: 0.40.22
+    tokenizers==0.23.3
+    rouge-score==0.1.2
+
+rouge - 1 / 2 / L
+    with models summary and reference summary measures per word overlap
+        Reference: "the cat sat on the mat"
+        Model: "the cat lay on the mat"
+            ROUGE-1 recall = 5/6: 5 words from reference is included in model's sentence.
+            ROUGE-2 recall = 3/5: common duals "the cat", "on the", "the mat".
+            ROUGE-L recall = 5/6: longest common serie "the cat on the mat".
+
+doc
+    i will choose a document with 10x of num_ctx tokens ~ 40-60k tokens
+        english 1 token ~ 0.75 word
+        for sure number we'll use model's tokenizer
+    there should be a human written summary and model must not see it
+
+experiments
+    (before video check ollama ps and there is a detecting vram (ollama ps - total_vram))
+    
+    x-ingilizce token = 3/4 kelime?
+        x kelime / y token
+            30707 words/ 44,452 tokens (our document)
+                =0.686
+    
+    x-çalışma esnasında modellerin hardware kullanımı
+        may be done with qwen + gemma
+        different num_ctx values + ollama ps (PROCESSOR, SIZE, CONTEXT) + nvidia-smi (gpu memory) + produce rate (token / sn)
+
+        before start
+            look if ollama ps shows another model is running, ollama stop <model_name>
+        py project3\ps_deneyi.py --model hf.co/unsloth/Qwen3.5-4B-GGUF:Q4_K_M
+        py project3\exp2.py --model gemma2:2b
+
+        gemma için sonuç:
+            NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL
+
+            === num_ctx = 2048 ===
+            NAME                         ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              
+            gemma2:2b-instruct-q4_K_M    cb2d06dce813    1.9 GB    100% GPU     2048       llamacpp    9 minutes from now
+            memory.used [MiB], memory.total [MiB]
+            1917 MiB, 4096 MiB
+            Generation speed: 18.9 tokens/s
+
+            === num_ctx = 4096 ===
+            NAME                         ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              
+            gemma2:2b-instruct-q4_K_M    cb2d06dce813    2.0 GB    100% GPU     4096       llamacpp    9 minutes from now
+            memory.used [MiB], memory.total [MiB]
+            2133 MiB, 4096 MiB
+            Generation speed: 32.2 tokens/s
+
+            === num_ctx = 8192 ===
+            NAME                         ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              
+            gemma2:2b-instruct-q4_K_M    cb2d06dce813    2.0 GB    100% GPU     8192       llamacpp    9 minutes from now
+            memory.used [MiB], memory.total [MiB]
+            2372 MiB, 4096 MiB
+            Generation speed: 26.1 tokens/s
+
+            === num_ctx = 16384 ===
+            NAME                         ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              
+            gemma2:2b-instruct-q4_K_M    cb2d06dce813    2.0 GB    100% GPU     8192       llamacpp    9 minutes from now
+            memory.used [MiB], memory.total [MiB]
+            2372 MiB, 4096 MiB
+            Generation speed: 24.0 tokens/s
+
+            === num_ctx = 32768 ===
+            NAME                         ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              
+            gemma2:2b-instruct-q4_K_M    cb2d06dce813    2.0 GB    100% GPU     8192       llamacpp    9 minutes from now
+            memory.used [MiB], memory.total [MiB]
+            2372 MiB, 4096 MiB
+            Generation speed: 26.1 tokens/s
+        
+        qwen için sonuç:
+            Start (no other model should be loaded):
+            NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL
+
+            === num_ctx = 2048 ===
+            NAME                                    ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL              
+            hf.co/unsloth/Qwen3.5-4B-GGUF:Q4_K_M    d31742299266    3.3 GB    33%/67% CPU/GPU    2048       llamacpp    9 minutes from now
+            memory.used [MiB], memory.total [MiB]
+            2761 MiB, 4096 MiB
+            Generation speed: 7.5 tokens/s
+
+            === num_ctx = 4096 ===
+            NAME                                    ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL              
+            hf.co/unsloth/Qwen3.5-4B-GGUF:Q4_K_M    d31742299266    3.4 GB    36%/64% CPU/GPU    4096       llamacpp    9 minutes from now
+            memory.used [MiB], memory.total [MiB]
+            2735 MiB, 4096 MiB
+            Generation speed: 8.1 tokens/s
+
+            === num_ctx = 8192 ===
+            NAME                                    ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL              
+            hf.co/unsloth/Qwen3.5-4B-GGUF:Q4_K_M    d31742299266    3.5 GB    39%/61% CPU/GPU    8192       llamacpp    9 minutes from now
+            memory.used [MiB], memory.total [MiB]
+            2737 MiB, 4096 MiB
+            Generation speed: 7.8 tokens/s
+
+            === num_ctx = 16384 ===
+            NAME                                    ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL              
+            hf.co/unsloth/Qwen3.5-4B-GGUF:Q4_K_M    d31742299266    3.8 GB    43%/57% CPU/GPU    16384      llamacpp    9 minutes from now
+            memory.used [MiB], memory.total [MiB]
+            2786 MiB, 4096 MiB
+            Generation speed: 7.0 tokens/s
+
+            === num_ctx = 32768 ===
+            NAME                                    ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL              
+            hf.co/unsloth/Qwen3.5-4B-GGUF:Q4_K_M    d31742299266    4.5 GB    52%/48% CPU/GPU    32768      llamacpp    9 minutes from now
+            memory.used [MiB], memory.total [MiB]
+            2757 MiB, 4096 MiB
+            Generation speed: 6.3 tokens/s
+
+    x-kesmeyi nasıl yaptık (B1)
+        tercihen paragraf sınırlarından bölünmeli
+        map: 10 parça ver özetlet
+        reduce: gelen özetlerin hepsini ver onu da ana özet yaptır
+            10 parça özet ctx'e sığmazsa ctx'e sığacak şekilde tekrar 250 kelimeye özetlet, çıkanla tekrar reduce
+        num_ctx(4096): 9 şablon + 100 intruction + 3000 chunk + 400 answer
+        Full document: 44,452 tokens | num_ctx = 8192
+        Chunk size 3000 tokens -> 16 chunks: [2898, 2836, 2993, 2958, 2998, 2985, 2893, 2974, 2954, 2871, 2929, 2949, 2896, 2959, 2834, 517]
+        x-what if we exceed num_ctx limit?
+            Full document: 44,452 tokens | num_ctx = 8192
+            Expected: Ollama keeps 4,099 tokens = the first 5 + the last 4,094.
+
+            ========== A. instruction first ==========
+            Prompt: 44,474 tokens. The model sees only the last 9.2% of it, from: "and implications, and broader issues of Iran's behavior have been the subject of legislation. Key Legislation in the 114th Congress ..."
+            WARNING: the output stopped at num_predict = 300 tokens.
+            Ollama prompt_eval_count = 4099 | 51.3 s
+            Answer:
+            This is a very comprehensive summary of the U.S. legislative response to Iran's nuclear program and its implications. Here's a breakdown of the key takeaways and issues raised:
+
+            **Key Legislation and Issues:**
+
+            * **JCPOA and Congressional Review:** The JCPOA (Joint Comprehensive Plan of Action) established a framework for Iran's nuclear program, but the U.S. Congress has played a significant role in shaping its implementation through legislation. The Iran Nuclear Agreement Review Act (INARA) provided a 30- or 60-day review period for Congress to approve or disapprove of the JCPOA.  
+            * **Visa Restrictions:** The FY2016 Consolidated Appropriation Act imposed visa restrictions on Iranian citizens, citing concerns about terrorism financing.
+            * **Iran Sanctions Extension Act:** This act, passed in the 114th Congress, extended the Iran Sanctions Act (ISA) until 2026, demonstrating the ongoing political and legislative commitment to Iran sanctions.
+            * **Reporting Requirements:** The National Defense Authorization Act (NDAA) and other legislation require regular reports on Iran's missile program, ballistic missile launches, and financial transactions.
+            * **Trump Administration and CAATSA:** The Countering America's Adversaries Through Sanctions Act (CAATSA) expanded sanctions on Iran, Russia, and North Korea. It was enacted despite the JCPOA, demonstrating the U.S. commitment to a broader strategy of countering Iran
+
+            ========== B. instruction last ==========
+            Prompt: 44,473 tokens. The model sees only the last 9.2% of it, from: "s behavior have been the subject of legislation. Key Legislation in the 114th Congress The JCPOA states that as long ..."
+            Ollama prompt_eval_count = 4099 | 20.2 s
+            Answer:
+            This report examines the history and evolution of U.S. sanctions against Iran, focusing on legislation passed during the 114th and 115th Congresses.  The report highlights the Iran Nuclear Agreement Review Act (INARA) and its provisions for reporting and certification, as well as the Iran Sanctions Extension Act and its extension of sanctions.  The report also details the Trump Administration's actions and the subsequent consideration of additional sanctions legislation, including the Countering America's Adversaries through Sanctions Act (CAATSA).  The report concludes by outlining potential future sanctions and the possibility of expanding sanctions on Iran's financial sector.  It also provides a brief overview of the various entities and sectors targeted by sanctions.
+
+            ========== C. instruction last, truncate = false ==========
+            HTTP 400: {"error":"request (44473 tokens) exceeds the available context size (8192 tokens), try increasing it"}
+
+            Ollama server.log:
+            time=2026-12-20T21:56:51.595+03:00 level=WARN source=llama_server.go:350 msg="truncating input prompt" limit=4099 prompt=44474 keep=5 new=4099
+            time=2026-12-20T21:57:30.606+03:00 level=WARN source=llama_server.go:350 msg="truncating input prompt" limit=4099 prompt=44473 keep=5 new=4099
+
+    x-baseline deneyi (dokümanın ilk kısmını özetlet, doğru mu yaptı gör, yalnızca ilk kısmı mı (doğru mu chunklara ayırmışız gör))
+        "report the scores of a naive approach (e.g., summarizing only the truncated beginning)": Dokümanın sadece pencereye sığan baş kısmını tek seferde özetletmek. Map-Reduce'un işe yarayıp yaramadığını bununla kıyaslıyorsun (A4 sorusu)
+        ilk çıkan çıktı için doğruluk kontrolü
+            Çıktı İngilizce, düz metin ve 5–8 cümle mi?
+            Somut bilgiler kalmış mı? Örneğin 1979 devrimi, Şah, OFAC.
+            Metinde olmayan bir bilgi eklemiş mi?
+            WARNING: the output stopped at num_predict uyarısı çıktı mı?
+            Saniye değeri ne? Bu değeri 16 ile çarparsan tam çalıştırmanın süresini kabaca tahmin edersin.
+        sonuç:
+            Full document: 44,452 tokens | num_ctx = 8192
+            Baseline input: the first 6,153 tokens (13.8% of the document)
+            Last words that the model sees: ... administered by the Office of Foreign Assets Control (OFAC) of the Department of the Treasury.
+
+            ========== BASELINE SUMMARY ==========
+            This report provides a comprehensive overview of U.S. sanctions against Iran, tracing their history and evolution since the 1979 Iranian Revolution. The report highlights the various legal frameworks and executive orders that have been used to impose sanctions, including Executive Order 13599, which targets Iranian government-controlled entities, and Executive Order 13224, which targets entities supporting terrorism. 
+
+            The report details the impact of these sanctions on Iran's support for terrorism, its regional influence, and its nuclear program. It also examines the impact of the JCPOA on these sanctions, noting the easing and reversal of restrictions on trade and investment. 
+
+            The report also explores the use of sanctions to address Iran's support for armed groups and its role in destabilizing the Middle East. It highlights the designation of the IRGC as a terrorist organization and the application of sanctions to entities involved in the financing and provision of arms to these groups. 
+
+            Finally, the report provides a summary of the U.S. trade ban on Iran, its history, and the impact of the JCPOA on this ban. It also outlines the specific regulations that govern U.S.-Iran trade and the ongoing efforts to enforce these regulations.
+
+            (192 words; Ollama prompt 6223 tokens; 31.4 s)
+
+            Run                               ROUGE-1 F1  ROUGE-2 F1  ROUGE-L F1  R-1 recall
+            baseline (truncated beginning)        0.2834      0.0686      0.1653      0.1852
+            BART, fine-tuned on GovReport, first 1024 tokens (Huang et al. 2021, Table 3)	52.83	20.50	50.14
+            Hepos-Sinkhorn, fine-tuned, 10240 tokens (Huang et al. 2021, Table 4)	56.86	22.62	53.82
+
+    x-pipeline
+        Document: Iran Sanctions (RS20871)
+        Full document: 44,452 tokens | num_ctx = 8192
+
+        Chunk size 3000 tokens -> 16 chunks: [2898, 2836, 2993, 2950, 2998, 2985, 2893, 2974, 2954, 2871, 2929, 2949, 2896, 2959, 2834, 517]
+
+        --- Map 1/16 | chunk 2898 tokens | Ollama prompt 2999 tokens | output 197 tokens | 31.7 s ---
+        Chunk starts with: Iran Sanctions Overview and Objectives Sanctions have been a significant component of ...
+        This part of the report focuses on U.S. sanctions against Iran, starting with the 1979 U.S.-Iran hostage crisis and continuing through the implementation of the Joint Comprehensive Plan of Action (JCPOA).  The report details the history of sanctions, including the 1979 executive orders that froze Iranian assets, the establishment of the U.S.-Iran Claims Tribunal, and the use of frozen assets to compensate victims of Iranian terrorism.  The report also discusses Executive Order 13599, which blocks U.S.-based assets of entities deemed controlled by the Iranian government.  The report notes that the JCPOA did not waive or revoke any of these sanctions, and that the U.S. government continued to designate Iranian entities as "Specially Designated Nationals" (SDNs) even after the JCPOA.  The report concludes by discussing the continued sanctions against Iran for its support of armed factions and terrorist groups.
+
+        --- Map 2/16 | chunk 2836 tokens | Ollama prompt 2937 tokens | output 254 tokens | 17.2 s ---
+        Chunk starts with: Sanctions Triggered by Terrorism List Designation The U.S. naming of Iran as ...
+        The U.S. designation of Iran as a "state sponsor of terrorism" triggers several sanctions. These include restrictions on U.S. sales of dual-use items, a ban on direct financial assistance and arms sales to Iran, and a requirement to oppose multilateral lending to Iran. The President is also required to withhold U.S. foreign aid to countries that assist or sell arms to terrorism list countries.  The U.S. has designated the Islamic Revolutionary Guard Corps (IRGC) as a terrorist organization under Executive Order 13224, and the Treasury Department has designated the IRGC as a terrorism-supporting entity.  The U.S. has also imposed sanctions on the Hizballah International Financing Prevention Act and the Hizballah International Financing Prevention Amendments Act of 2018.  The U.S. has imposed a trade ban on Iran, which was eased during the implementation of the Joint Comprehensive Plan of Action (JCPOA) but was reinstated in August 2018.  The U.S. has also imposed sanctions on Iran's destabilizing influence in the region, including sanctions on the IRGC-Qods Force, Iraqi Shiite militia-linked figures, and other entities.
+        WARNING: the output stopped at num_predict = 400 tokens.
+
+        --- Map 3/16 | chunk 2993 tokens | Ollama prompt 3094 tokens | output 400 tokens | 31.4 s ---
+        Chunk starts with: Section 103 of the Comprehensive Iran Sanctions, Accountability, and Divestment Act of ...
+        Part 3 of the "Iran Sanctions" report focuses on the U.S. trade ban on Iran, which was codified in the Comprehensive Iran Sanctions, Accountability, and Divestment Act of 2010 (CISADA). The ban was initially relaxed in 2000 but reinstated in 2010. The report details the specific regulations and exceptions to the ban, including:
+
+        * **Oil Transactions:** The ban on oil transactions with Iran remains in effect.
+        * **Luxury Goods:** The JCPOA allowed for the importation of Iranian luxury goods like carpets and caviar, but this was reversed in August 2018.
+        * **Shipping Insurance:** The U.S. trade ban on Iran also applies to shipping insurance, which is crucial for Iranian oil exports.
+        * **Civilian Aircraft Sales:** The sale of civilian aircraft to Iranian airlines was initially restricted, but relaxed under the JCPOA and then reversed in August 2018.
+        * **Food and Medical Exports:** The U.S. allows for the sale of food and medical products to Iran, subject to specific regulations.
+        * **Payment Methods and Financing:** The U.S. allows for payment to Iranian exporters, but funds cannot go directly to Iranian banks.
+        * **Foreign Subsidiaries:** The U.S. does not ban subsidiaries of U.S. firms from dealing with Iran, but they are subject to the same standards as U.S. parent firms.
+        * **Energy Sector Sanctions:** The Iran Sanctions Act (ISA) was enacted in 1996 to restrict Iran's energy sector. The ISA includes triggers for sanctions, including investments in Iran's oil and gas fields. 
+
+
+        The report also discusses the Obama Administration's efforts to relax sanctions on Iran, including the issuance of waivers for certain insurance companies and the sale of civilian aircraft.  The Trump Administration reimposed sanctions in November 2018,
+
+        --- Map 4/16 | chunk 2950 tokens | Ollama prompt 3051 tokens | output 285 tokens | 19.7 s ---
+        Chunk starts with: Trigger 2: Sales of WMD and Related Technologies, Advanced Conventional Weaponry, and ...
+        This part of the report focuses on the Iran Sanctions Act (ISA) and its application to various aspects of Iran's energy sector.  The report details five key provisions:
+
+        1. **Sales of WMD and Related Technologies:**  These provisions, not waived under the JCPOA, target sales of weapons, advanced conventional weaponry, and uranium mining ventures. 
+        2. **Gasoline Sales to Iran:**  The act targets sales of over $1 million worth of gasoline or related fuels to Iran, with a $5 million threshold for a one-year period.
+        3. **Equipment or Services for Oil, Gas, and Petrochemicals Production:**  The act sanctions entities providing over $1 million worth of goods or services to Iran for oil, gas, or petrochemical production.
+        4. **Transporting Iranian Crude Oil:**  The act sanctions entities owning vessels used to transport Iranian crude oil.
+        5. **Purchase of Iranian Crude Oil and Petrochemical Products:**  The act prohibits the purchase of oil, petroleum, or petrochemical products from Iran.
+
+        The report also discusses the implementation of these provisions, including the timeframes for investigations and the application of sanctions.  It highlights the interpretation of "investment" in the context of energy pipelines and the exclusion of natural gas purchases from sanctions.  The report also mentions the exception for the Shah Deniz gas field and other projects involving Iranian firms.
+
+        --- Map 5/16 | chunk 2998 tokens | Ollama prompt 3099 tokens | output 177 tokens | 17.4 s ---
+        Chunk starts with: Application to Private Financing but Not Official Credit Guarantee Agencies The definitions ...
+        This part of the report focuses on sanctions against Iran's financial institutions and energy sector. The report explains that the International Sanctions Act (ISA) does not apply to official credit guarantee agencies, but it does apply to financial institutions that assist in Iran's energy sector.  The report details the implementation of the Iran Oil Export Reduction Sanctions, which restricts transactions with Iran's Central Bank.  The report also explains the "Significant Reduction Exception" (SRE) which allows countries to continue buying Iranian oil if they reduce their purchases by a certain percentage.  The report also discusses the "Iran Foreign Bank Account Restriction" provision, which prevents Iran from repatriating hard currency to its Central Bank.  Finally, the report outlines sanctions on Iran's automotive and mineral sectors, including Executive Order 13645 and Executive Order 13871.
+
+        --- Map 6/16 | chunk 2985 tokens | Ollama prompt 3086 tokens | output 262 tokens | 24.9 s ---
+        Chunk starts with: Section 1603 of the act amended an earlier law, the Iraq Sanctions ...
+        Part 6 of the report details various U.S. sanctions against Iran, focusing on financial and banking restrictions. The report highlights the Iran Sanctions Act of 1990, which established a "presumption of denial" for dual-use exports to Iran.  The report also discusses the Anti-Terrorism and Effective Death Penalty Act of 1996, which reinforces the President's authority to sanction countries aiding or selling arms to Iran.  
+
+        The Iran-North Korea-Syria Nonproliferation Act (INKSNA) was amended to target entities aiding Iran's WMD programs. The report mentions the Countering America's Adversaries through Sanctions Act (CAATSA), which imposes sanctions on arms sales to Iran and entities supporting its ballistic missile program.  
+
+        The report also discusses the U.S. efforts to restrict Iran's access to the U.S. financial system, including the use of U.S. dollars.  The report notes that the Treasury Department has imposed financial penalties on banks that facilitated transactions with Iran.  Finally, the report mentions the Iran Freedom and Counterproliferation Act (IFCA), which included a provision to restrict U.S. banks from opening accounts for foreign banks that engage in transactions with sanctioned Iranian entities.
+
+        --- Map 7/16 | chunk 2893 tokens | Ollama prompt 2994 tokens | output 231 tokens | 27.6 s ---
+        Chunk starts with: Implementation of Section 104: Sanctions Imposed On July 31, 2012, the United ...
+        This part of the report focuses on U.S. sanctions against Iran, specifically outlining the implementation of various laws and executive orders.  The report details the designation of the Bank of Kunlun and Elaf Islamic Bank under Section 104 of the Countering Iran Sanctions Act.  The report also discusses the designation of Iran as a money laundering jurisdiction under the USA Patriot Act and the FATF's assessment of Iran's compliance with anti-money laundering standards.  The report highlights the use of the SWIFT system and the Iran Freedom and Counter-Proliferation Act (IFCA), which imposes sanctions on Iranian entities involved in specific sectors like energy, shipbuilding, and insurance.  The report also discusses the designation of several Iranian industrial companies for providing revenue to the Basij security force and the use of Executive Orders 13694 and 13581 to target cyberattacks and transnational criminal organizations.  The report also mentions state-level divestment efforts and the support for democratic change in Iran.  Finally, the report discusses the expansion of internet freedom in Iran and the efforts to document human rights abuses.
+
+        --- Map 8/16 | chunk 2974 tokens | Ollama prompt 3075 tokens | output 222 tokens | 18.2 s ---
+        Chunk starts with: Countering Censorship of the Internet: CISADA, E.O. 13606, and E.O. 13628 Section ...
+        This part of the report focuses on U.S. sanctions against Iran related to internet censorship and human rights abuses. The report details the implementation of the Countering Iranian Cyber-Suppression Act (CISADA) and its subsequent amendments.  The report highlights the use of Executive Orders 13606 and 13628 to sanction individuals and entities involved in internet censorship, human rights abuses, and the sale of technology used by the Iranian government to suppress citizens.  The report also discusses the U.S. efforts to promote internet communication in Iran through the Iran Transactions Regulations and the Iran Digital Empowerment Act.  The report further details sanctions against Iranian officials involved in human rights abuses, including those responsible for extrajudicial killings, torture, and other gross violations of human rights.  The report also discusses the U.N. sanctions on Iran, which were lifted by Resolution 2231 in 2015.  The report concludes by discussing the application of sanctions under the nuclear agreements and the degree to which Iran is receiving the expected benefits of sanctions relief.
+
+        --- Map 9/16 | chunk 2954 tokens | Ollama prompt 3055 tokens | output 369 tokens | 20.7 s ---
+        Chunk starts with: Iran's oil customers were not required reduce their oil purchases from Iran ...
+        Part 9 of the report details the U.S. sanctions on Iran, focusing on the period following the implementation of the Joint Comprehensive Plan of Action (JCPOA).  The report highlights the following:
+
+        * **Waivers and Exceptions:** The Trump Administration waived certain sections of the Iran Sanctions Act (ISA), the Iran Threat Reduction and Syria Human Rights Act (ITRSHRA), and the Iran Freedom and Counter-Proliferation Act (IFCA) to allow for transactions with Iran. These waivers were revoked in November 2018, along with the reimposition of sanctions.
+        * **Reimposition of Sanctions:** The Trump Administration reimposed all U.S. sanctions on Iran in November 2018, citing Iran's non-compliance with the JCPOA.
+        * **Exceptions and Waivers Provided by the Trump Administration:** The Trump Administration provided exceptions to sanctions, including the Special Replenishment of Energy (SRE) for eight countries to continue transactions with Iran's Central Bank and purchase Iranian oil.
+        * **U.S. Sanctions that Remained in Place:** The report lists several U.S. sanctions that remained in place during the JCPOA and since its termination, including sanctions related to terrorism, human rights abuses, arms sales, and U.S.-Iran direct trade.
+        * **Snap-Back Mechanism:** The JCPOA includes a mechanism for the "snap-back" of U.N. sanctions if Iran does not resolve a compliance dispute. However, the report notes that the Trump Administration has not indicated plans to trigger this mechanism.
+        * **International Cooperation and Compliance:** The report discusses international cooperation and compliance with U.S. sanctions, noting that the international community has largely opposed the U.S. decision to exit the JCPOA.
+
+        --- Map 10/16 | chunk 2871 tokens | Ollama prompt 2975 tokens | output 262 tokens | 23.6 s ---
+        Chunk starts with: European Union (EU) After the passage of Resolution 1929 in June 2010, ...
+        The European Union (EU) implemented sanctions on Iran after Resolution 1929 in 2010, similar to the U.S. sanctions.  The EU lifted most of these sanctions in 2012, including bans on oil and gas imports, insurance for shipping oil or petrochemicals, and trade with Iranian firms.  The EU also imposed sanctions on 84 Iranian individuals and entities for human rights abuses and terrorism.  The EU has maintained economic relations with Iran, but companies have stopped doing business with Iran due to U.S. sanctions.  The EU has taken steps to counter U.S. sanctions, including a "special purpose vehicle" (INSTEX) to facilitate trade with Iran without using dollar-denominated transactions.  The EU also expelled Iran's ambassador and one other Iranian diplomat for involvement in a terrorism plot.  Russia and China, who are parties to the JCPOA, have supported Iran and are expected to be major trading partners.  Russia has lifted restrictions on selling the S-300 air defense system to Iran.  China is a major factor in the effectiveness of any sanctions regime on Iran because it is Iran's largest oil customer.  China has increased its purchases of Iranian oil after sanctions were lifted.
+
+        --- Map 11/16 | chunk 2929 tokens | Ollama prompt 3033 tokens | output 245 tokens | 54.3 s ---
+        Chunk starts with: Since the reimposition of U.S. sanctions, China appears to have reduced its ...
+        Part 11 of the report focuses on the impact of U.S. sanctions on Iran's oil trade partners.  China appears to have reduced its oil imports from Iran, but continues to do so despite the end of the SRE sanctions exception.  China's Kunlun Bank stopped accepting payments from Iran in November 2018, but China's President Xi Jinping has stated that Iran is a vital link in his "One Belt, One Road" initiative.  Japan and South Korea have reduced their Iranian oil imports, but are likely to cease energy transactions with Iran entirely. India has reduced its Iranian oil imports, but has continued to pay for oil purchased in 2012-2016.  India has received an SRE exception, but is expected to comply with U.S. sanctions and find alternative suppliers.  Pakistan has a pipeline project with Iran that was initially subject to sanctions, but has not been completed.  Turkey has a significant dependence on Iranian oil and gas, and has received an SRE exception.  Turkey's reliance on Iranian oil and gas is a key factor in its continued purchases despite the end of the SRE exception.
+
+        --- Map 12/16 | chunk 2949 tokens | Ollama prompt 3053 tokens | output 174 tokens | 24.1 s ---
+        Chunk starts with: Among past cases of possible Turkish violations of Iran sanctions, on November ...
+        Part 12 of the report focuses on the impact of sanctions on Iran's economic and political activities.  The report highlights the U.S. efforts to restrict Iran's access to financial resources through sanctions, including the use of money services businesses in Turkey and the UAE.  The report details the impact of sanctions on Iran's energy sector, particularly the Caspian Sea and Persian Gulf states.  The report also discusses Iran's relations with Azerbaijan, Armenia, and Iraq, noting the challenges posed by sanctions and the need for alternative energy sources.  The report also examines the effectiveness of sanctions on Iran's nuclear program and missile development, noting that despite the sanctions, Iran has continued to advance its nuclear and missile programs.  The report concludes by discussing the impact of sanctions on Iran's international relations and the potential for future negotiations.
+
+        --- Map 13/16 | chunk 2896 tokens | Ollama prompt 3000 tokens | output 183 tokens | 34.7 s ---
+        Chunk starts with: Sanctions have apparently prevented Iran from buying significant amounts of major combat ...
+        Part 13 of the report focuses on the economic effects of U.S. sanctions on Iran.  The sanctions have significantly reduced Iran's GDP, oil exports, and access to hard currency.  The sanctions have also led to inflation and a decline in the value of the Iranian rial.  Despite these challenges, Iran has attempted to mitigate the impact of sanctions through export diversification, reallocation of investment funds, and import substitution.  The report also notes that the Trump Administration's reimposition of sanctions in 2018 has caused Iran's oil exports to fall to under 1 million barrels per day, and the value of the rial to plummet.  The report concludes that Iran has been able to partially adapt to the sanctions by diversifying its exports and increasing domestic production, but the sanctions continue to have a significant negative impact on the Iranian economy.
+
+        --- Map 14/16 | chunk 2959 tokens | Ollama prompt 3063 tokens | output 248 tokens | 36.7 s ---
+        Chunk starts with: Partial Privatization/IRGC in the Economy . Over the past few years, portions ...
+        Part 14 of the report focuses on the impact of sanctions on Iran's economy and human rights.  The report highlights the Iranian government's efforts to reduce subsidies and control the economy through quasi-governmental entities.  The report also discusses the impact of sanctions on Iran's energy sector, specifically oil and gas production.  The report notes that sanctions have led to a decline in investment in the sector, but also to the development of the gas sector.  
+
+        The report also discusses the impact of sanctions on Iran's aviation industry, noting that the U.S. sanctions have led to a deterioration of the Iranian airline fleet.  The report also discusses the impact of sanctions on Iran's human rights, noting that sanctions have led to a decline in the availability of Western-made medicines.  The report also discusses the impact of sanctions on Iran's relationship with the European Union, noting that the EU has called on the U.S. to produce a "white list" to facilitate humanitarian transactions with Iran.  The report concludes by discussing the impact of sanctions on Iran's relationship with the United States, noting that the Trump Administration reimposed sanctions on Iran in 2018.
+
+        --- Map 15/16 | chunk 2834 tokens | Ollama prompt 2938 tokens | output 178 tokens | 34.1 s ---
+        Chunk starts with: President Trump has issued and amended executive orders that, in general, prohibit ...
+        Part 15 of the "Iran Sanctions" report focuses on the actions taken by the Trump administration regarding Iran sanctions.  The report details the enactment of the Countering America's Adversaries through Sanctions Act (CAATSA) in 2017, which included provisions related to Iran's ballistic missile program and international terrorism.  The report also discusses the Trump administration's efforts to impose sanctions on Iranian entities and individuals, including the Iranian Revolutionary Guard Corps (IRGC).  The report highlights the enactment of several bills, including the Iranian Leadership Asset Transparency Act, the Strengthening Oversight of Iran's Access to Finance Act, and the Iranian Revolutionary Guard Corps Economic Exclusion Act, which aimed to increase transparency and impose sanctions on Iranian entities.  The report also mentions the Trump administration's opposition to the JCPOA and its efforts to impose sanctions on Iran.
+
+        --- Map 16/16 | chunk 517 tokens | Ollama prompt 621 tokens | output 187 tokens | 29.7 s ---
+        Chunk starts with: 116th Congress Because the Trump Administration has exited the JCPOA, there is ...
+        The 116th Congress considered legislation to expand U.S. sanctions on Iran's financial sector, including mandatory sanctions on SWIFT if it doesn't expel sanctioned Iranian banks, amending the Iran Financial Crimes Act to include the financial sector, and requiring the Treasury Department to sanction international transactions with Iran's Central Bank.  Several bills were introduced, including the Iranian Proxies Terrorist Sanctions Act of 2019, the Preventing Destabilization of Iraq Act of 2019, the Iranian Revolutionary Guard Corps Exclusion Act, and the Iran Ballistic Missiles and International Sanctions Enforcement Act.  These bills aim to sanction Iranian proxies, the Revolutionary Guard Corps, and entities involved in the development of a digital currency.  The report also mentions the possibility of additional sanctions from the U.S., the U.N., and the EU, which are analyzed in a CRS In Focus report.
+
+        --- Reduce level 1: 16 summaries, 4015 prompt tokens, 48.5 s ---
+
+        ========== FINAL SUMMARY ==========
+        The "Iran Sanctions" report details the complex and evolving landscape of U.S. sanctions against Iran, spanning decades and encompassing various legal frameworks and international agreements. The report highlights the U.S. designation of Iran as a "state sponsor of terrorism" and its subsequent imposition of sanctions, including restrictions on oil sales, financial transactions, and energy sector activities. 
+
+        The report traces the history of U.S. sanctions, starting with the 1979 hostage crisis and the establishment of the U.S.-Iran Claims Tribunal. It details the implementation of the Comprehensive Iran Sanctions, Accountability, and Divestment Act of 2010 (CISADA), which codified a trade ban on Iranian oil and other goods. The report also examines the impact of the Iran Sanctions Act of 1996, the Countering America's Adversaries through Sanctions Act (CAATSA), and the Countering Iranian Cyber-Suppression Act (CISADA).
+
+        The report emphasizes the Trump Administration's reimposition of sanctions in 2018, citing Iran's non-compliance with the Joint Comprehensive Plan of Action (JCPOA). It highlights the Trump Administration's efforts to expand sanctions, including the use of the SWIFT system and the Iran Freedom and Counter-Proliferation Act (IFCA). The report also discusses the EU's implementation of sanctions on Iran, including the lifting of most restrictions in 2012.
+
+        The report analyzes the impact of sanctions on Iran's economy, noting a significant decline in GDP, oil exports, and access to hard currency. It also examines the impact on Iran's energy sector, particularly the Caspian Sea and Persian Gulf states, and the challenges posed by sanctions on Iran's aviation industry and human rights. 
+
+        The report concludes by discussing the ongoing efforts by the U.S. to impose sanctions on Iran, including the Countering America's Adversaries through Sanctions Act (CAATSA) and the Iranian Leadership Asset Transparency Act. It also highlights the potential for future negotiations and the impact of sanctions on Iran's international relations. 
+
+
+        The report emphasizes the complex and multifaceted nature of U.S. sanctions against Iran, highlighting the ongoing challenges and potential for future developments.
+
+        (322 words; reference: 614 words; map 447.5 s; total 496.1 s)
+
+        Run                               ROUGE-1 F1  ROUGE-2 F1  ROUGE-L F1  R-1 recall
+        map-reduce (chunk 3000)               0.3899      0.1032      0.1798      0.2978
+    
+    x-iki chunkla (live)
+        aynı bölümü farklı chunk değerleriyle çalıştırıp, rougelarını karşılaştır (2000, 4000...)
+        
+        Full document: 44,452 tokens | num_ctx = 8192
+        Part: the first 10,994 tokens
+
+        ################ CHUNK SIZE 2000 ################
+
+        Chunk size 2000 tokens -> 7 chunks: [1925, 1900, 1908, 417, 1945, 1828, 1065]
+
+        --- Map 1/7 | chunk 1925 tokens | Ollama prompt 2025 tokens | output 233 tokens | 14.4 s ---
+        Chunk starts with: Iran Sanctions Overview and Objectives Sanctions have been a significant component of ...
+        U.S. sanctions against Iran have been in place since the 1979 Islamic Revolution.  The sanctions were initially aimed at stopping Iran's support of terrorism and limiting its power in the Middle East.  In the 2000s, sanctions focused on ensuring Iran's nuclear program was for civilian use.  The U.S. and international community cooperated to impose sanctions from 2010-2015.  The sanctions have been enforced through executive orders and designations, with some assets frozen.  The U.S.-Iran Claims Tribunal was established to resolve claims related to the 1980 break in relations and asset freezing.  The Tribunal has resolved over 4,700 private claims for $2.5 billion.  The U.S. has also frozen Iranian assets in the United States, including bonds belonging to the Central Bank of Iran, real estate holdings, and funds from the "Iran FMS Trust Fund."  The U.S. Supreme Court has ruled that some of these frozen assets can be used to pay terrorism judgments, while other assets are not.
+
+        --- Map 2/7 | chunk 1900 tokens | Ollama prompt 2000 tokens | output 272 tokens | 14.4 s ---
+        Chunk starts with: For more detail on how Iranian and other assets are used to ...
+        Executive Order 13599, issued in 2012, directs the blocking of U.S.-based assets of entities determined to be "owned or controlled by the Iranian government." This order, implemented to enforce the 2012 National Defense Authorization Act, targets entities like the "Execution of Imam Khomeini's Order" (EIKO) and designates them as Specially Designated Nationals (SDNs).  In 2018, the Treasury Department delisted many of these entities from secondary sanctions under the JCPOA, but they remain subject to sanctions under E.O. 13599.  The Atomic Energy Organization of Iran (AEOI) was designated under E.O. 13599 but not subject to secondary sanctions under E.O. 13382 to facilitate continued engagement with Iran's civilian nuclear program.  The U.S. designation of Iran as a "state sponsor of terrorism" triggers several sanctions, including restrictions on U.S. dual-use items, a ban on direct financial assistance and arms sales, and a requirement to oppose multilateral lending. The U.S. also withholds foreign aid from countries that assist or sell arms to terrorism list countries.  However, humanitarian aid is exempt from these sanctions.
+
+        --- Map 3/7 | chunk 1908 tokens | Ollama prompt 2008 tokens | output 381 tokens | 18.7 s ---
+        Chunk starts with: Sanctions on States "Not Cooperating" Against Terrorism Section 330 of the Anti-Terrorism ...
+        This part of the report focuses on U.S. sanctions against Iran for its alleged non-cooperation with anti-terrorism efforts. The report highlights the following:
+
+        * **Section 40A of the Arms Export Control Act:** This law prohibits the sale of defense articles and services to countries designated as "not cooperating fully with U.S. anti-terrorism efforts." The President can waive this provision if deemed "important to national interests."
+        * **Executive Order 13224:** This order targets entities supporting international terrorism, including those involved in Iranian arms exports. It has been used to sanction Iranian entities involved in the delivery or receipt of weapons shipments.
+        * **Countering America's Adversaries through Sanctions Act (CAATSA):** This law mandates sanctions on the Islamic Revolutionary Guard Corps (IRGC) and its officials, agents, and affiliates. The designation was made on October 30, 2017.
+        * **Foreign Terrorist Organization Designations:** The State Department designates Iranian and Iran-linked entities as Foreign Terrorist Organizations (FTOs) under Section 219 of the Immigration and Nationality Act. These designations carry penalties for providing material support or resources to FTOs.
+        * **Other Sanctions:** The report mentions Executive Order 13438, which targets individuals and entities involved in threats to Iraq's stability, and Executive Order 13572, which targets individuals responsible for human rights abuses in Syria. The report also discusses the Hizballah International Financing Prevention Act and its amendments, which target financial transactions with Hezbollah. 
+        * **Trade Ban:** The report details the history of U.S. trade bans against Iran, including Executive Order 12959, which prohibits trade and investment in Iran. This ban was renewed annually since 1995.
+
+        --- Map 4/7 | chunk 417 tokens | Ollama prompt 517 tokens | output 239 tokens | 38.4 s ---
+        Chunk starts with: Section 103 of the Comprehensive Iran Sanctions, Accountability, and Divestment Act of ...
+        Section 103 of the Comprehensive Iran Sanctions, Accountability, and Divestment Act of 2010 (CISADA) reinstated the full ban on imports from Iran, reversing a relaxation that had allowed for the importation of certain goods like nuts, fruit products, carpets, and caviar.  Section 101 of the Iran Freedom Support Act (IFSA) codified a ban on U.S. investment in Iran, granting the President the authority to terminate this sanction with 15 days' notice to Congress.  The Joint Comprehensive Plan of Action (JCPOA) relaxed the ITRs to allow for the importation of specific Iranian luxury goods, but not for general U.S.-Iran trade.  Following the U.S. withdrawal from the JCPOA on May 8, 2018, the easing of regulations allowing for the importation of Iranian carpets and other luxury goods was reversed on August 6, 2018.  The U.S. trade ban on Iran is governed by the ITRs, which are administered by the Office of Foreign Assets Control (OFAC) of the Department of the Treasury.
+
+        --- Map 5/7 | chunk 1945 tokens | Ollama prompt 2045 tokens | output 205 tokens | 13.2 s ---
+        Chunk starts with: Oil Transactions . All U.S. transactions with Iran in energy products are ...
+        The report's Part 5 focuses on U.S. regulations regarding trade with Iran, particularly in the areas of oil transactions, luxury goods, shipping insurance, and civilian aircraft sales.  The 1995 trade ban on Iranian oil imports expanded an earlier ban from 1987.  The U.S. prohibits the trading of Iranian oil overseas, but allows for "swaps" with Caspian Sea oil, which have been prohibited in practice.  The ITRs prohibit U.S. transshipment of prohibited goods across Iran and any activities by U.S. persons to broker commercial transactions involving Iran.  The report details the impact of the JCPOA on these regulations, including the relaxation of restrictions on civilian aircraft sales and the expansion of food and medical exports.  The report also discusses the complexities of U.S. sanctions on Iran, including the use of general licenses for specific transactions and the impact of the Trump Administration's reimposition of sanctions.
+
+        --- Map 6/7 | chunk 1828 tokens | Ollama prompt 1928 tokens | output 209 tokens | 13.1 s ---
+        Chunk starts with: Sanctions on Iran's Energy Sector Status: Energy sanctions waived for JCPOA, back ...
+        The Iran Sanctions Act (ISA) has been a key tool in U.S. sanctions against Iran's energy sector since its enactment in 1996.  The Act's triggers, which can lead to sanctions, include investments in Iran's oil and gas fields, sales of weapons and related technologies, gasoline sales to Iran, and provision of equipment or services for oil, gas, and petrochemical production.  The Act also targets entities involved in transporting Iranian crude oil and those that provide insurance or reinsurance for Iranian oil entities.  The Iran Threat Reduction and Syria Human Rights Act (ITRSHRA) added provisions to the ISA, including sanctions on entities that provide insurance or reinsurance for Iranian oil entities, purchase Iranian bonds, or engage in transactions with the Islamic Revolutionary Guard Corps (IRGC).  The ITRSHRA also added sanctions on entities that participate in joint oil and gas development ventures with Iran.  These sanctions were not waived under the Joint Comprehensive Plan of Action (JCPOA).
+
+        --- Map 7/7 | chunk 1065 tokens | Ollama prompt 1165 tokens | output 353 tokens | 13.6 s ---
+        Chunk starts with: Implementation . Section 312 of ITRSHRA required an Administration determination, within 45 ...
+        Section 312 of the Iran Threat Reduction and Syria Human Rights Act (ITRSHRA) required the Department of the Treasury to determine within 45 days of enactment (September 24, 2012) if National Iranian Oil Company (NIOC) and National Iranian Tanker Company (NITC) were affiliated with the Islamic Revolutionary Guard Corps (IRGC).  On September 24, 2012, the Department of the Treasury determined that NIOC and NITC were affiliates of the IRGC.  On November 8, 2012, the Department of the Treasury designated NIOC as a proliferation entity under Executive Order 13382, which prohibits U.S. banks from dealing with NIOC.  Sanctions on NIOC and NITC were waived under the interim nuclear deal and the Joint Comprehensive Plan of Action (JCPOA).  Executive Order 13622, which imposed sanctions on the purchase of Iranian crude oil and petrochemical products, was revoked by Executive Order 13716 but will be reinstated under specific conditions.  The order also included a 180-day wind-down period for transactions with NIOC and Naftiran Intertrade Company (NICO).  The Iran Freedom Support Act (P.L. 109-293) added a provision requiring a 180-day time limit for a violation determination.  The Iran Threat Reduction and Syria Human Rights Act (P.L. 112-158) defines "credible information" as a corporate announcement or filing to shareholders that a company has engaged in potentially sanctionable transactions with Iran.
+
+        --- Reduce level 1: 7 summaries, 2006 prompt tokens, 25.3 s ---
+
+        ========== FINAL SUMMARY ==========
+        U.S. sanctions against Iran have been in place since the 1979 Islamic Revolution, initially targeting terrorism support and later focusing on limiting Iran's nuclear program.  Executive Order 13599, issued in 2012, targets entities deemed "owned or controlled by the Iranian government," while the 2012 National Defense Authorization Act further solidified these sanctions.  The U.S. has designated Iran as a "state sponsor of terrorism," triggering restrictions on U.S. financial assistance, arms sales, and multilateral lending.  The U.S. Supreme Court has ruled that some frozen Iranian assets can be used to pay terrorism judgments, while other assets remain frozen.  
+
+        The Comprehensive Iran Sanctions, Accountability, and Divestment Act of 2010 (CISADA) reinstated a full ban on imports from Iran, while the Iran Freedom Support Act (IFSA) codified a ban on U.S. investment in Iran.  The Joint Comprehensive Plan of Action (JCPOA) relaxed restrictions on certain Iranian goods, but these were reversed following the U.S. withdrawal in 2018.  The Iran Sanctions Act (ISA) targets investments in Iran's oil and gas fields, sales of weapons and related technologies, gasoline sales to Iran, and provision of equipment or services for oil, gas, and petrochemical production.  The Iran Threat Reduction and Syria Human Rights Act (ITRSHRA) added provisions to the ISA, including sanctions on entities that provide insurance or reinsurance for Iranian oil entities.  
+
+        The Department of the Treasury determined that the National Iranian Oil Company (NIOC) and National Iranian Tanker Company (NITC) were affiliated with the Islamic Revolutionary Guard Corps (IRGC) in 2012.  Executive Order 13622, which imposed sanctions on the purchase of Iranian crude oil and petrochemical products, was revoked by Executive Order 13716 but will be reinstated under specific conditions.  The U.S. has also frozen Iranian assets in the United States, including bonds belonging to the Central Bank of Iran, real estate holdings, and funds from the "Iran FMS Trust Fund."  The U.S.-Iran Claims Tribunal has resolved over 4,700 private claims for $2.5 billion.  The U.S. has also designated the Atomic Energy Organization of Iran (AEOI) under E.O. 13599 but not subject to secondary sanctions under E.O. 13382 to facilitate continued engagement with Iran's civilian nuclear program.  
+
+        The U.S. has imposed sanctions on entities supporting international terrorism, including those involved in Iranian arms exports.  The U.S. also withholds foreign aid from countries that assist or sell arms to terrorism list countries.  The report details the history of U.S. trade bans against Iran, including Executive Order 12959, which prohibits trade and investment in Iran.  The U.S. prohibits the trading of Iranian oil overseas, but allows for "swaps" with Caspian Sea oil, which have been prohibited in practice.  The ITRs prohibit U.S. transshipment of prohibited goods across Iran and any activities by U.S. persons to broker commercial transactions involving Iran.  The report also discusses the complexities of U.S. sanctions on Iran, including the use of general licenses for specific transactions and the impact of the Trump Administration's reimposition of sanctions.
+
+        ################ CHUNK SIZE 4000 ################
+
+        Chunk size 4000 tokens -> 3 chunks: [3953, 3807, 3232]
+
+        --- Map 1/3 | chunk 3953 tokens | Ollama prompt 4053 tokens | output 188 tokens | 20.6 s ---
+        Chunk starts with: Iran Sanctions Overview and Objectives Sanctions have been a significant component of ...
+        This part of the report focuses on U.S. sanctions against Iran, beginning with the 1979 Iranian Revolution and continuing through the implementation of the Joint Comprehensive Plan of Action (JCPOA).  The report details the history of sanctions, including the 1980s and 1990s sanctions for supporting terrorism and the 2010s sanctions related to the Iranian Central Bank.  
+
+        The report highlights the use of Executive Order 13599 to block U.S.-based assets of entities deemed controlled by the Iranian government.  It also explains the designation of Iran as a "state sponsor of terrorism" and the subsequent sanctions imposed, including restrictions on sales of dual-use items, direct financial assistance, and multilateral lending.  The report also addresses the exceptions for humanitarian aid and the sanctions on countries not cooperating with U.S. anti-terrorism efforts.
+
+        --- Map 2/3 | chunk 3807 tokens | Ollama prompt 3907 tokens | output 281 tokens | 29.1 s ---
+        Chunk starts with: Every May since the enactment of this law, Iran has been designated ...
+        This part of the report focuses on U.S. sanctions against Iran, specifically the legal framework and implementation of these sanctions.  Executive Order 13224, issued in response to the September 11th attacks, targets entities supporting international terrorism.  The order has been used to sanction Iranian arms exports and the IRGC.  The Treasury Department designated the IRGC as a terrorism-supporting entity under this order.  
+
+        The report also details the application of CAATSA, which mandates sanctions on the IRGC.  The State Department has designated several Iranian entities as Foreign Terrorist Organizations, including the IRGC.  The report also discusses the use of Executive Order 13438 and 13572 to target individuals and entities involved in violence and human rights abuses in Iraq and Syria.  
+
+        The report further outlines the U.S. trade ban on Iran, which was initially imposed in 1995 and has been periodically relaxed and reimposed.  The ban was eased under the JCPOA, but was reversed in August 2018.  The report also details the specific restrictions on U.S. trade with Iran, including the sale of civilian aircraft, food and medical products, and information technology.  The report concludes by discussing the use of U.S. financial institutions to facilitate trade with Iran.
+
+        --- Map 3/3 | chunk 3232 tokens | Ollama prompt 3332 tokens | output 268 tokens | 59.5 s ---
+        Chunk starts with: Application to Foreign Subsidiaries of U.S. Firms The ITRs do not ban ...
+        This part of the report focuses on the application of U.S. sanctions against foreign subsidiaries of U.S. companies. The report explains that the Iran Threat Reduction and Syria Human Rights Act (ITRSHRA) defines "controlled" foreign subsidiaries as those that are more than 50% owned by a U.S. parent company, hold a majority on the Board of Directors, or direct the operations of the subsidiary. The report details the application of sanctions to these subsidiaries, including the licensing policy under the JCPOA and the reversal of sanctions in 2018. 
+
+        The report also outlines the application of sanctions to specific sectors of the Iranian energy industry, including oil and gas production, gasoline sales, and uranium mining. It details the specific triggers for sanctions under the Iran Sanctions Act (ISA), including the purchase of oil, petrochemicals, and gasoline, as well as the provision of equipment or services for oil and gas production. The report also discusses the application of sanctions to the National Iranian Oil Company (NIOC) and the National Iranian Tanker Company (NITC), and the Executive Order 13622, which imposed sanctions on the purchase of Iranian crude oil and petrochemical products. The report concludes by discussing the mandate and time frame for investigating potential violations of the ISA.
+
+        --- Reduce level 1: 3 summaries, 842 prompt tokens, 63.4 s ---
+
+        ========== FINAL SUMMARY ==========
+        The report "Iran Sanctions" examines the history and application of U.S. sanctions against Iran, tracing their evolution from the 1979 Iranian Revolution to the present day.  The report begins by outlining the history of sanctions, including the 1980s and 1990s sanctions for supporting terrorism and the 2010s sanctions related to the Iranian Central Bank.  The report highlights the use of Executive Order 13599 to block U.S.-based assets of entities deemed controlled by the Iranian government.  It also explains the designation of Iran as a "state sponsor of terrorism" and the subsequent sanctions imposed, including restrictions on sales of dual-use items, direct financial assistance, and multilateral lending.  The report also addresses exceptions for humanitarian aid and sanctions on countries not cooperating with U.S. anti-terrorism efforts.
+
+        The report then delves into the legal framework and implementation of these sanctions, focusing on Executive Order 13224, issued in response to the September 11th attacks.  This order has been used to sanction Iranian arms exports and the IRGC, while the Treasury Department designated the IRGC as a terrorism-supporting entity under this order.  The report also discusses the application of CAATSA, which mandates sanctions on the IRGC.  The State Department has designated several Iranian entities as Foreign Terrorist Organizations, including the IRGC.  The report further outlines the U.S. trade ban on Iran, initially imposed in 1995 and periodically relaxed and reimposed.  The ban was eased under the JCPOA, but was reversed in August 2018.  The report details the specific restrictions on U.S. trade with Iran, including the sale of civilian aircraft, food and medical products, and information technology.  The report concludes by discussing the use of U.S. financial institutions to facilitate trade with Iran.
+
+        The report then focuses on the application of U.S. sanctions against foreign subsidiaries of U.S. companies.  The report explains that the Iran Threat Reduction and Syria Human Rights Act (ITRSHRA) defines "controlled" foreign subsidiaries as those that are more than 50% owned by a U.S. parent company, hold a majority on the Board of Directors, or direct the operations of the subsidiary.  The report details the application of sanctions to these subsidiaries, including the licensing policy under the JCPOA and the reversal of sanctions in 2018.  The report also outlines the application of sanctions to specific sectors of the Iranian energy industry, including oil and gas production, gasoline sales, and uranium mining.  The report details the specific triggers for sanctions under the Iran Sanctions Act (ISA), including the purchase of oil, petrochemicals, and gasoline, as well as the provision of equipment or services for oil and gas production.  The report also discusses the application of sanctions to the National Iranian Oil Company (NIOC) and the National Iranian Tanker Company (NITC), and the Executive Order 13622, which imposed sanctions on the purchase of Iranian crude oil and petrochemical products.  The report concludes by discussing the mandate and time frame for investigating potential violations of the ISA.
+
+        Run                               ROUGE-1 F1  ROUGE-2 F1  ROUGE-L F1  R-1 recall
+        chunk 2000 (7 chunks)                 0.4788      0.1143      0.1832      0.4275
+        chunk 4000 (3 chunks)                 0.3934      0.0858      0.1713      0.3472
+
+        Chunk size    Chunks    Map s  Total s   Words
+        2000               7    125.9    151.5     484
+        4000               3    109.4    173.0     483
+ 
+    x-satır silmek (savunma)
+        ya da bir satırı silmek (A1)
+        Run                               ROUGE-1 F1  ROUGE-2 F1  ROUGE-L F1  R-1 recall
+        with the line                         0.3934      0.0858      0.1713      0.3472
+        without the line                      0.3725      0.1001      0.1623      0.2762
+        Names and numbers of the lost text in this summary: ['201']
+        
+    x-D2 sorusu
+        yalnızca ilk parçayı dönerek rouge kelime bazlı olduğundan bir model yüksek skor alabilir. derste bahsettiim alce makalesi de bunu anlatıyordu.
+
+    x-C3 sorusu
+        gemma 2'de global ve sliding window attention beraber kullanılıyor. sliding (yerel) kv cache'si 4096 ile sınırlı global 8192, eğer 6000lik chunk verirsek buna 4096 yerel olduğundan geniş bilgi ancak global attentiondan gelecek.
+

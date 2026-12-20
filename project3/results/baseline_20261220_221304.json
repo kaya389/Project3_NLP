@@ -1,0 +1,40 @@
+{
+  "settings": {
+    "model": "gemma2:2b-instruct-q4_K_M",
+    "ollama_version": "0.40.24",
+    "num_ctx": 8192,
+    "temperature": 0,
+    "seed": 42,
+    "map_num_predict": 400,
+    "reduce_num_predict": 1000,
+    "final_words": 500,
+    "group_words": 250,
+    "time": "2026-12-20T22:13:06"
+  },
+  "input_tokens": 6153,
+  "document_tokens": 44452,
+  "answer": {
+    "text": "This report provides a comprehensive overview of U.S. sanctions against Iran, tracing their history and evolution since the 1979 Iranian Revolution. The report highlights the various legal frameworks and executive orders that have been used to impose sanctions, including Executive Order 13599, which targets Iranian government-controlled entities, and Executive Order 13224, which targets entities supporting terrorism. \n\nThe report details the impact of these sanctions on Iran's support for terrorism, its regional influence, and its nuclear program. It also examines the impact of the JCPOA on these sanctions, noting the easing and reversal of restrictions on trade and investment. \n\nThe report also explores the use of sanctions to address Iran's support for armed groups and its role in destabilizing the Middle East. It highlights the designation of the IRGC as a terrorist organization and the application of sanctions to entities involved in the financing and provision of arms to these groups. \n\nFinally, the report provides a summary of the U.S. trade ban on Iran, its history, and the impact of the JCPOA on this ban. It also outlines the specific regulations that govern U.S.-Iran trade and the ongoing efforts to enforce these regulations.",
+    "prompt_tokens_ollama": 6223,
+    "output_tokens": 254,
+    "done_reason": "stop",
+    "seconds": 31.4
+  },
+  "rouge": {
+    "rouge1": {
+      "precision": 0.603,
+      "recall": 0.1852,
+      "f1": 0.2834
+    },
+    "rouge2": {
+      "precision": 0.1465,
+      "recall": 0.0448,
+      "f1": 0.0686
+    },
+    "rougeL": {
+      "precision": 0.3518,
+      "recall": 0.108,
+      "f1": 0.1653
+    }
+  }
+}

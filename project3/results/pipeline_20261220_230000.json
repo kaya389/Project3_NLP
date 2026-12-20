@@ -1,0 +1,199 @@
+{
+  "settings": {
+    "model": "gemma2:2b-instruct-q4_K_M",
+    "ollama_version": "0.40.24",
+    "num_ctx": 8192,
+    "temperature": 0,
+    "seed": 42,
+    "map_num_predict": 400,
+    "reduce_num_predict": 1000,
+    "final_words": 500,
+    "group_words": 250,
+    "time": "2026-12-20T23:00:02"
+  },
+  "part_tokens": 0,
+  "run": {
+    "chunk_tokens": 3000,
+    "chunks": 16,
+    "chunk_token_counts": [
+      2898,
+      2836,
+      2993,
+      2950,
+      2998,
+      2985,
+      2893,
+      2974,
+      2954,
+      2871,
+      2929,
+      2949,
+      2896,
+      2959,
+      2834,
+      517
+    ],
+    "map": [
+      {
+        "text": "This part of the report focuses on U.S. sanctions against Iran, starting with the 1979 U.S.-Iran hostage crisis and continuing through the implementation of the Joint Comprehensive Plan of Action (JCPOA).  The report details the history of sanctions, including the 1979 executive orders that froze Iranian assets, the establishment of the U.S.-Iran Claims Tribunal, and the use of frozen assets to compensate victims of Iranian terrorism.  The report also discusses Executive Order 13599, which blocks U.S.-based assets of entities deemed controlled by the Iranian government.  The report notes that the JCPOA did not waive or revoke any of these sanctions, and that the U.S. government continued to designate Iranian entities as \"Specially Designated Nationals\" (SDNs) even after the JCPOA.  The report concludes by discussing the continued sanctions against Iran for its support of armed factions and terrorist groups.",
+        "prompt_tokens_ollama": 2999,
+        "output_tokens": 197,
+        "done_reason": "stop",
+        "seconds": 31.7,
+        "chunk_tokens": 2898
+      },
+      {
+        "text": "The U.S. designation of Iran as a \"state sponsor of terrorism\" triggers several sanctions. These include restrictions on U.S. sales of dual-use items, a ban on direct financial assistance and arms sales to Iran, and a requirement to oppose multilateral lending to Iran. The President is also required to withhold U.S. foreign aid to countries that assist or sell arms to terrorism list countries.  The U.S. has designated the Islamic Revolutionary Guard Corps (IRGC) as a terrorist organization under Executive Order 13224, and the Treasury Department has designated the IRGC as a terrorism-supporting entity.  The U.S. has also imposed sanctions on the Hizballah International Financing Prevention Act and the Hizballah International Financing Prevention Amendments Act of 2018.  The U.S. has imposed a trade ban on Iran, which was eased during the implementation of the Joint Comprehensive Plan of Action (JCPOA) but was reinstated in August 2018.  The U.S. has also imposed sanctions on Iran's destabilizing influence in the region, including sanctions on the IRGC-Qods Force, Iraqi Shiite militia-linked figures, and other entities.",
+        "prompt_tokens_ollama": 2937,
+        "output_tokens": 254,
+        "done_reason": "stop",
+        "seconds": 17.2,
+        "chunk_tokens": 2836
+      },
+      {
+        "text": "Part 3 of the \"Iran Sanctions\" report focuses on the U.S. trade ban on Iran, which was codified in the Comprehensive Iran Sanctions, Accountability, and Divestment Act of 2010 (CISADA). The ban was initially relaxed in 2000 but reinstated in 2010. The report details the specific regulations and exceptions to the ban, including:\n\n* **Oil Transactions:** The ban on oil transactions with Iran remains in effect.\n* **Luxury Goods:** The JCPOA allowed for the importation of Iranian luxury goods like carpets and caviar, but this was reversed in August 2018.\n* **Shipping Insurance:** The U.S. trade ban on Iran also applies to shipping insurance, which is crucial for Iranian oil exports.\n* **Civilian Aircraft Sales:** The sale of civilian aircraft to Iranian airlines was initially restricted, but relaxed under the JCPOA and then reversed in August 2018.\n* **Food and Medical Exports:** The U.S. allows for the sale of food and medical products to Iran, subject to specific regulations.\n* **Payment Methods and Financing:** The U.S. allows for payment to Iranian exporters, but funds cannot go directly to Iranian banks.\n* **Foreign Subsidiaries:** The U.S. does not ban subsidiaries of U.S. firms from dealing with Iran, but they are subject to the same standards as U.S. parent firms.\n* **Energy Sector Sanctions:** The Iran Sanctions Act (ISA) was enacted in 1996 to restrict Iran's energy sector. The ISA includes triggers for sanctions, including investments in Iran's oil and gas fields. \n\n\nThe report also discusses the Obama Administration's efforts to relax sanctions on Iran, including the issuance of waivers for certain insurance companies and the sale of civilian aircraft.  The Trump Administration reimposed sanctions in November 2018,",
+        "prompt_tokens_ollama": 3094,
+        "output_tokens": 400,
+        "done_reason": "length",
+        "seconds": 31.4,
+        "chunk_tokens": 2993
+      },
+      {
+        "text": "This part of the report focuses on the Iran Sanctions Act (ISA) and its application to various aspects of Iran's energy sector.  The report details five key provisions:\n\n1. **Sales of WMD and Related Technologies:**  These provisions, not waived under the JCPOA, target sales of weapons, advanced conventional weaponry, and uranium mining ventures. \n2. **Gasoline Sales to Iran:**  The act targets sales of over $1 million worth of gasoline or related fuels to Iran, with a $5 million threshold for a one-year period.\n3. **Equipment or Services for Oil, Gas, and Petrochemicals Production:**  The act sanctions entities providing over $1 million worth of goods or services to Iran for oil, gas, or petrochemical production.\n4. **Transporting Iranian Crude Oil:**  The act sanctions entities owning vessels used to transport Iranian crude oil.\n5. **Purchase of Iranian Crude Oil and Petrochemical Products:**  The act prohibits the purchase of oil, petroleum, or petrochemical products from Iran.\n\nThe report also discusses the implementation of these provisions, including the timeframes for investigations and the application of sanctions.  It highlights the interpretation of \"investment\" in the context of energy pipelines and the exclusion of natural gas purchases from sanctions.  The report also mentions the exception for the Shah Deniz gas field and other projects involving Iranian firms.",
+        "prompt_tokens_ollama": 3051,
+        "output_tokens": 285,
+        "done_reason": "stop",
+        "seconds": 19.7,
+        "chunk_tokens": 2950
+      },
+      {
+        "text": "This part of the report focuses on sanctions against Iran's financial institutions and energy sector. The report explains that the International Sanctions Act (ISA) does not apply to official credit guarantee agencies, but it does apply to financial institutions that assist in Iran's energy sector.  The report details the implementation of the Iran Oil Export Reduction Sanctions, which restricts transactions with Iran's Central Bank.  The report also explains the \"Significant Reduction Exception\" (SRE) which allows countries to continue buying Iranian oil if they reduce their purchases by a certain percentage.  The report also discusses the \"Iran Foreign Bank Account Restriction\" provision, which prevents Iran from repatriating hard currency to its Central Bank.  Finally, the report outlines sanctions on Iran's automotive and mineral sectors, including Executive Order 13645 and Executive Order 13871.",
+        "prompt_tokens_ollama": 3099,
+        "output_tokens": 177,
+        "done_reason": "stop",
+        "seconds": 17.4,
+        "chunk_tokens": 2998
+      },
+      {
+        "text": "Part 6 of the report details various U.S. sanctions against Iran, focusing on financial and banking restrictions. The report highlights the Iran Sanctions Act of 1990, which established a \"presumption of denial\" for dual-use exports to Iran.  The report also discusses the Anti-Terrorism and Effective Death Penalty Act of 1996, which reinforces the President's authority to sanction countries aiding or selling arms to Iran.  \n\nThe Iran-North Korea-Syria Nonproliferation Act (INKSNA) was amended to target entities aiding Iran's WMD programs. The report mentions the Countering America's Adversaries through Sanctions Act (CAATSA), which imposes sanctions on arms sales to Iran and entities supporting its ballistic missile program.  \n\nThe report also discusses the U.S. efforts to restrict Iran's access to the U.S. financial system, including the use of U.S. dollars.  The report notes that the Treasury Department has imposed financial penalties on banks that facilitated transactions with Iran.  Finally, the report mentions the Iran Freedom and Counterproliferation Act (IFCA), which included a provision to restrict U.S. banks from opening accounts for foreign banks that engage in transactions with sanctioned Iranian entities.",
+        "prompt_tokens_ollama": 3086,
+        "output_tokens": 262,
+        "done_reason": "stop",
+        "seconds": 24.9,
+        "chunk_tokens": 2985
+      },
+      {
+        "text": "This part of the report focuses on U.S. sanctions against Iran, specifically outlining the implementation of various laws and executive orders.  The report details the designation of the Bank of Kunlun and Elaf Islamic Bank under Section 104 of the Countering Iran Sanctions Act.  The report also discusses the designation of Iran as a money laundering jurisdiction under the USA Patriot Act and the FATF's assessment of Iran's compliance with anti-money laundering standards.  The report highlights the use of the SWIFT system and the Iran Freedom and Counter-Proliferation Act (IFCA), which imposes sanctions on Iranian entities involved in specific sectors like energy, shipbuilding, and insurance.  The report also discusses the designation of several Iranian industrial companies for providing revenue to the Basij security force and the use of Executive Orders 13694 and 13581 to target cyberattacks and transnational criminal organizations.  The report also mentions state-level divestment efforts and the support for democratic change in Iran.  Finally, the report discusses the expansion of internet freedom in Iran and the efforts to document human rights abuses.",
+        "prompt_tokens_ollama": 2994,
+        "output_tokens": 231,
+        "done_reason": "stop",
+        "seconds": 27.6,
+        "chunk_tokens": 2893
+      },
+      {
+        "text": "This part of the report focuses on U.S. sanctions against Iran related to internet censorship and human rights abuses. The report details the implementation of the Countering Iranian Cyber-Suppression Act (CISADA) and its subsequent amendments.  The report highlights the use of Executive Orders 13606 and 13628 to sanction individuals and entities involved in internet censorship, human rights abuses, and the sale of technology used by the Iranian government to suppress citizens.  The report also discusses the U.S. efforts to promote internet communication in Iran through the Iran Transactions Regulations and the Iran Digital Empowerment Act.  The report further details sanctions against Iranian officials involved in human rights abuses, including those responsible for extrajudicial killings, torture, and other gross violations of human rights.  The report also discusses the U.N. sanctions on Iran, which were lifted by Resolution 2231 in 2015.  The report concludes by discussing the application of sanctions under the nuclear agreements and the degree to which Iran is receiving the expected benefits of sanctions relief.",
+        "prompt_tokens_ollama": 3075,
+        "output_tokens": 222,
+        "done_reason": "stop",
+        "seconds": 18.2,
+        "chunk_tokens": 2974
+      },
+      {
+        "text": "Part 9 of the report details the U.S. sanctions on Iran, focusing on the period following the implementation of the Joint Comprehensive Plan of Action (JCPOA).  The report highlights the following:\n\n* **Waivers and Exceptions:** The Trump Administration waived certain sections of the Iran Sanctions Act (ISA), the Iran Threat Reduction and Syria Human Rights Act (ITRSHRA), and the Iran Freedom and Counter-Proliferation Act (IFCA) to allow for transactions with Iran. These waivers were revoked in November 2018, along with the reimposition of sanctions.\n* **Reimposition of Sanctions:** The Trump Administration reimposed all U.S. sanctions on Iran in November 2018, citing Iran's non-compliance with the JCPOA.\n* **Exceptions and Waivers Provided by the Trump Administration:** The Trump Administration provided exceptions to sanctions, including the Special Replenishment of Energy (SRE) for eight countries to continue transactions with Iran's Central Bank and purchase Iranian oil.\n* **U.S. Sanctions that Remained in Place:** The report lists several U.S. sanctions that remained in place during the JCPOA and since its termination, including sanctions related to terrorism, human rights abuses, arms sales, and U.S.-Iran direct trade.\n* **Snap-Back Mechanism:** The JCPOA includes a mechanism for the \"snap-back\" of U.N. sanctions if Iran does not resolve a compliance dispute. However, the report notes that the Trump Administration has not indicated plans to trigger this mechanism.\n* **International Cooperation and Compliance:** The report discusses international cooperation and compliance with U.S. sanctions, noting that the international community has largely opposed the U.S. decision to exit the JCPOA.",
+        "prompt_tokens_ollama": 3055,
+        "output_tokens": 369,
+        "done_reason": "stop",
+        "seconds": 20.7,
+        "chunk_tokens": 2954
+      },
+      {
+        "text": "The European Union (EU) implemented sanctions on Iran after Resolution 1929 in 2010, similar to the U.S. sanctions.  The EU lifted most of these sanctions in 2012, including bans on oil and gas imports, insurance for shipping oil or petrochemicals, and trade with Iranian firms.  The EU also imposed sanctions on 84 Iranian individuals and entities for human rights abuses and terrorism.  The EU has maintained economic relations with Iran, but companies have stopped doing business with Iran due to U.S. sanctions.  The EU has taken steps to counter U.S. sanctions, including a \"special purpose vehicle\" (INSTEX) to facilitate trade with Iran without using dollar-denominated transactions.  The EU also expelled Iran's ambassador and one other Iranian diplomat for involvement in a terrorism plot.  Russia and China, who are parties to the JCPOA, have supported Iran and are expected to be major trading partners.  Russia has lifted restrictions on selling the S-300 air defense system to Iran.  China is a major factor in the effectiveness of any sanctions regime on Iran because it is Iran's largest oil customer.  China has increased its purchases of Iranian oil after sanctions were lifted.",
+        "prompt_tokens_ollama": 2975,
+        "output_tokens": 262,
+        "done_reason": "stop",
+        "seconds": 23.6,
+        "chunk_tokens": 2871
+      },
+      {
+        "text": "Part 11 of the report focuses on the impact of U.S. sanctions on Iran's oil trade partners.  China appears to have reduced its oil imports from Iran, but continues to do so despite the end of the SRE sanctions exception.  China's Kunlun Bank stopped accepting payments from Iran in November 2018, but China's President Xi Jinping has stated that Iran is a vital link in his \"One Belt, One Road\" initiative.  Japan and South Korea have reduced their Iranian oil imports, but are likely to cease energy transactions with Iran entirely. India has reduced its Iranian oil imports, but has continued to pay for oil purchased in 2012-2016.  India has received an SRE exception, but is expected to comply with U.S. sanctions and find alternative suppliers.  Pakistan has a pipeline project with Iran that was initially subject to sanctions, but has not been completed.  Turkey has a significant dependence on Iranian oil and gas, and has received an SRE exception.  Turkey's reliance on Iranian oil and gas is a key factor in its continued purchases despite the end of the SRE exception.",
+        "prompt_tokens_ollama": 3033,
+        "output_tokens": 245,
+        "done_reason": "stop",
+        "seconds": 54.3,
+        "chunk_tokens": 2929
+      },
+      {
+        "text": "Part 12 of the report focuses on the impact of sanctions on Iran's economic and political activities.  The report highlights the U.S. efforts to restrict Iran's access to financial resources through sanctions, including the use of money services businesses in Turkey and the UAE.  The report details the impact of sanctions on Iran's energy sector, particularly the Caspian Sea and Persian Gulf states.  The report also discusses Iran's relations with Azerbaijan, Armenia, and Iraq, noting the challenges posed by sanctions and the need for alternative energy sources.  The report also examines the effectiveness of sanctions on Iran's nuclear program and missile development, noting that despite the sanctions, Iran has continued to advance its nuclear and missile programs.  The report concludes by discussing the impact of sanctions on Iran's international relations and the potential for future negotiations.",
+        "prompt_tokens_ollama": 3053,
+        "output_tokens": 174,
+        "done_reason": "stop",
+        "seconds": 24.1,
+        "chunk_tokens": 2949
+      },
+      {
+        "text": "Part 13 of the report focuses on the economic effects of U.S. sanctions on Iran.  The sanctions have significantly reduced Iran's GDP, oil exports, and access to hard currency.  The sanctions have also led to inflation and a decline in the value of the Iranian rial.  Despite these challenges, Iran has attempted to mitigate the impact of sanctions through export diversification, reallocation of investment funds, and import substitution.  The report also notes that the Trump Administration's reimposition of sanctions in 2018 has caused Iran's oil exports to fall to under 1 million barrels per day, and the value of the rial to plummet.  The report concludes that Iran has been able to partially adapt to the sanctions by diversifying its exports and increasing domestic production, but the sanctions continue to have a significant negative impact on the Iranian economy.",
+        "prompt_tokens_ollama": 3000,
+        "output_tokens": 183,
+        "done_reason": "stop",
+        "seconds": 34.7,
+        "chunk_tokens": 2896
+      },
+      {
+        "text": "Part 14 of the report focuses on the impact of sanctions on Iran's economy and human rights.  The report highlights the Iranian government's efforts to reduce subsidies and control the economy through quasi-governmental entities.  The report also discusses the impact of sanctions on Iran's energy sector, specifically oil and gas production.  The report notes that sanctions have led to a decline in investment in the sector, but also to the development of the gas sector.  \n\nThe report also discusses the impact of sanctions on Iran's aviation industry, noting that the U.S. sanctions have led to a deterioration of the Iranian airline fleet.  The report also discusses the impact of sanctions on Iran's human rights, noting that sanctions have led to a decline in the availability of Western-made medicines.  The report also discusses the impact of sanctions on Iran's relationship with the European Union, noting that the EU has called on the U.S. to produce a \"white list\" to facilitate humanitarian transactions with Iran.  The report concludes by discussing the impact of sanctions on Iran's relationship with the United States, noting that the Trump Administration reimposed sanctions on Iran in 2018.",
+        "prompt_tokens_ollama": 3063,
+        "output_tokens": 248,
+        "done_reason": "stop",
+        "seconds": 36.7,
+        "chunk_tokens": 2959
+      },
+      {
+        "text": "Part 15 of the \"Iran Sanctions\" report focuses on the actions taken by the Trump administration regarding Iran sanctions.  The report details the enactment of the Countering America's Adversaries through Sanctions Act (CAATSA) in 2017, which included provisions related to Iran's ballistic missile program and international terrorism.  The report also discusses the Trump administration's efforts to impose sanctions on Iranian entities and individuals, including the Iranian Revolutionary Guard Corps (IRGC).  The report highlights the enactment of several bills, including the Iranian Leadership Asset Transparency Act, the Strengthening Oversight of Iran's Access to Finance Act, and the Iranian Revolutionary Guard Corps Economic Exclusion Act, which aimed to increase transparency and impose sanctions on Iranian entities.  The report also mentions the Trump administration's opposition to the JCPOA and its efforts to impose sanctions on Iran.",
+        "prompt_tokens_ollama": 2938,
+        "output_tokens": 178,
+        "done_reason": "stop",
+        "seconds": 34.1,
+        "chunk_tokens": 2834
+      },
+      {
+        "text": "The 116th Congress considered legislation to expand U.S. sanctions on Iran's financial sector, including mandatory sanctions on SWIFT if it doesn't expel sanctioned Iranian banks, amending the Iran Financial Crimes Act to include the financial sector, and requiring the Treasury Department to sanction international transactions with Iran's Central Bank.  Several bills were introduced, including the Iranian Proxies Terrorist Sanctions Act of 2019, the Preventing Destabilization of Iraq Act of 2019, the Iranian Revolutionary Guard Corps Exclusion Act, and the Iran Ballistic Missiles and International Sanctions Enforcement Act.  These bills aim to sanction Iranian proxies, the Revolutionary Guard Corps, and entities involved in the development of a digital currency.  The report also mentions the possibility of additional sanctions from the U.S., the U.N., and the EU, which are analyzed in a CRS In Focus report.",
+        "prompt_tokens_ollama": 621,
+        "output_tokens": 187,
+        "done_reason": "stop",
+        "seconds": 29.7,
+        "chunk_tokens": 517
+      }
+    ],
+    "reduce_steps": [
+      {
+        "text": "The \"Iran Sanctions\" report details the complex and evolving landscape of U.S. sanctions against Iran, spanning decades and encompassing various legal frameworks and international agreements. The report highlights the U.S. designation of Iran as a \"state sponsor of terrorism\" and its subsequent imposition of sanctions, including restrictions on oil sales, financial transactions, and energy sector activities. \n\nThe report traces the history of U.S. sanctions, starting with the 1979 hostage crisis and the establishment of the U.S.-Iran Claims Tribunal. It details the implementation of the Comprehensive Iran Sanctions, Accountability, and Divestment Act of 2010 (CISADA), which codified a trade ban on Iranian oil and other goods. The report also examines the impact of the Iran Sanctions Act of 1996, the Countering America's Adversaries through Sanctions Act (CAATSA), and the Countering Iranian Cyber-Suppression Act (CISADA).\n\nThe report emphasizes the Trump Administration's reimposition of sanctions in 2018, citing Iran's non-compliance with the Joint Comprehensive Plan of Action (JCPOA). It highlights the Trump Administration's efforts to expand sanctions, including the use of the SWIFT system and the Iran Freedom and Counter-Proliferation Act (IFCA). The report also discusses the EU's implementation of sanctions on Iran, including the lifting of most restrictions in 2012.\n\nThe report analyzes the impact of sanctions on Iran's economy, noting a significant decline in GDP, oil exports, and access to hard currency. It also examines the impact on Iran's energy sector, particularly the Caspian Sea and Persian Gulf states, and the challenges posed by sanctions on Iran's aviation industry and human rights. \n\nThe report concludes by discussing the ongoing efforts by the U.S. to impose sanctions on Iran, including the Countering America's Adversaries through Sanctions Act (CAATSA) and the Iranian Leadership Asset Transparency Act. It also highlights the potential for future negotiations and the impact of sanctions on Iran's international relations. \n\n\nThe report emphasizes the complex and multifaceted nature of U.S. sanctions against Iran, highlighting the ongoing challenges and potential for future developments.",
+        "prompt_tokens_ollama": 4024,
+        "output_tokens": 462,
+        "done_reason": "stop",
+        "seconds": 48.5,
+        "level": 1,
+        "inputs": 16,
+        "input_tokens": 4015
+      }
+    ],
+    "final_summary": "The \"Iran Sanctions\" report details the complex and evolving landscape of U.S. sanctions against Iran, spanning decades and encompassing various legal frameworks and international agreements. The report highlights the U.S. designation of Iran as a \"state sponsor of terrorism\" and its subsequent imposition of sanctions, including restrictions on oil sales, financial transactions, and energy sector activities. \n\nThe report traces the history of U.S. sanctions, starting with the 1979 hostage crisis and the establishment of the U.S.-Iran Claims Tribunal. It details the implementation of the Comprehensive Iran Sanctions, Accountability, and Divestment Act of 2010 (CISADA), which codified a trade ban on Iranian oil and other goods. The report also examines the impact of the Iran Sanctions Act of 1996, the Countering America's Adversaries through Sanctions Act (CAATSA), and the Countering Iranian Cyber-Suppression Act (CISADA).\n\nThe report emphasizes the Trump Administration's reimposition of sanctions in 2018, citing Iran's non-compliance with the Joint Comprehensive Plan of Action (JCPOA). It highlights the Trump Administration's efforts to expand sanctions, including the use of the SWIFT system and the Iran Freedom and Counter-Proliferation Act (IFCA). The report also discusses the EU's implementation of sanctions on Iran, including the lifting of most restrictions in 2012.\n\nThe report analyzes the impact of sanctions on Iran's economy, noting a significant decline in GDP, oil exports, and access to hard currency. It also examines the impact on Iran's energy sector, particularly the Caspian Sea and Persian Gulf states, and the challenges posed by sanctions on Iran's aviation industry and human rights. \n\nThe report concludes by discussing the ongoing efforts by the U.S. to impose sanctions on Iran, including the Countering America's Adversaries through Sanctions Act (CAATSA) and the Iranian Leadership Asset Transparency Act. It also highlights the potential for future negotiations and the impact of sanctions on Iran's international relations. \n\n\nThe report emphasizes the complex and multifaceted nature of U.S. sanctions against Iran, highlighting the ongoing challenges and potential for future developments.",
+    "map_seconds": 447.5,
+    "total_seconds": 496.1
+  },
+  "rouge": {
+    "rouge1": {
+      "precision": 0.5643,
+      "recall": 0.2978,
+      "f1": 0.3899
+    },
+    "rouge2": {
+      "precision": 0.1496,
+      "recall": 0.0788,
+      "f1": 0.1032
+    },
+    "rougeL": {
+      "precision": 0.2602,
+      "recall": 0.1373,
+      "f1": 0.1798
+    }
+  }
+}
